@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.log
+out/
+work/
+episodes/pending/*
+!episodes/pending/.gitkeep
+cf_token.txt
+cf_account.txt
