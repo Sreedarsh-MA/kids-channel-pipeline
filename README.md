@@ -11,6 +11,8 @@ synthesised music bed, ffmpeg render, thumbnail + upload copy):
 *Contact sheet auto-generated after each build — each frame is one scene, so character
 counts are checkable at a glance.*
 
+![Generated thumbnail](docs/thumbnail-ep02.jpg)
+
 ## Pipeline stages
 
 1. **Images** — one per scene from Pollinations (free) or Cloudflare Workers AI, normalised and square-filled
@@ -22,9 +24,8 @@ counts are checkable at a glance.*
 
 ## Run
 
-Drop a `.json` episode into `episodes\pending\`, then in CMD:
+Drop a `.json` episode into `episodes\pending\`, then:
 
-    cd /d C:\Users\sreed\AI_Learning_Lab\KidsChannel
     python make_episode.py --pending
 
 or just double-click `make_episode.bat`.
@@ -61,12 +62,13 @@ Cloudflare setup (one time):
 4. Set `"images": {"provider": "cloudflare"}` in the episode JSON.
 Never paste keys into chat or into the JSON.
 
-## Dependencies (already installed on this machine)
+## Dependencies
 
     pip install edge-tts pillow numpy requests
 
-ffmpeg is found on PATH, else `C:\ffmpeg\ffmpeg-9.0.2-essentials_build\bin`.
-Rendering uses h264_nvenc and falls back to libx264 automatically.
+Needs Python 3.10+ and `ffmpeg` on PATH (or set `FFMPEG` / `FFPROBE`). Rendering
+tries `h264_nvenc` and falls back to libx264, so a GPU is optional. Captions use the
+Windows Comic Sans font — on another OS, point `FONT` in `make_episode.py` at a bold TTF.
 
 ## Upload (manual)
 

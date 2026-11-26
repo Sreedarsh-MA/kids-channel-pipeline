@@ -23,8 +23,10 @@ CF = 0x08000000
 DESKTOP = os.path.join(os.path.expanduser("~"), "Desktop", "Kids Videos")
 FONT = r"C:\Windows\Fonts\comicbd.ttf"
 
-FF = shutil.which("ffmpeg") or r"C:\ffmpeg\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe"
-FP = shutil.which("ffprobe") or r"C:\ffmpeg\ffmpeg-9.0.2-essentials_build\bin\ffprobe.exe"
+FF = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
+FP = os.environ.get("FFPROBE") or shutil.which("ffprobe")
+if not FF or not FP:
+    sys.exit("ffmpeg/ffprobe not found on PATH. Install ffmpeg or set FFMPEG / FFPROBE.")
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
